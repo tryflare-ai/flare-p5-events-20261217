@@ -1,0 +1,27 @@
+name: Synthetic event checks
+on:
+  workflow_dispatch:
+    inputs:
+      fixture:
+        required: true
+        type: choice
+        options: [review, protection]
+  merge_group:
+  pull_request:
+    branches: [p5-base]
+permissions: {}
+jobs:
+  controlled:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: p5-${{ inputs.fixture }}
+    timeout-minutes: 1
+    steps:
+      - run: echo 'Synthetic environment check only'
+  queue:
+    name: Synthetic queue check
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo 'Synthetic queue check only'
